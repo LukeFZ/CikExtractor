@@ -110,14 +110,7 @@ internal sealed class DumpCommand : Command<DumpCommand.Settings>
                 return -1;
             }
 
-            var key = DeviceKeyDumper.DeriveDeviceKey(parameters);
-            if (key == null)
-            {
-                ConsoleLogger.WriteErrLine("Failed to derive device key.");
-                return -1;
-            }
-
-            deviceKey = key;
+            deviceKey = DeviceKeyDumper.DeriveDeviceKey(parameters);
 
             var hexDeviceKey = Convert.ToHexString(deviceKey);
 
@@ -277,12 +270,6 @@ internal sealed class DeriveKeyCommand : Command<DeriveKeyCommand.Settings>
         ConsoleLogger.WriteInfoLine("Deriving device key...");
 
         var key = DeviceKeyDumper.DeriveDeviceKey(parameters);
-        if (key == null)
-        {
-            ConsoleLogger.WriteErrLine("Failed to derive device key.");
-            return -1;
-        }
-
         var hexDeviceKey = Convert.ToHexString(key);
 
         ConsoleLogger.WriteInfoLine($"[green bold]Successfully[/] derived device key [white bold]{hexDeviceKey}[/].");
